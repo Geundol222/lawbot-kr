@@ -12,10 +12,7 @@ pinned: false
 
 <div align="center">
 
-[![CI](https://github.com/Geundol222/lawbot-kr/actions/workflows/ci.yml/badge.svg)](https://github.com/Geundol222/lawbot-kr/actions/workflows/ci.yml)
-[![Deploy](https://github.com/Geundol222/lawbot-kr/actions/workflows/deploy.yml/badge.svg)](https://github.com/Geundol222/lawbot-kr/actions/workflows/deploy.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Agentic RAG + Hybrid Search + Self-RAG로 구현한 한국 법령 상담 AI**
@@ -36,8 +33,6 @@ pinned: false
 - 🧠 **예외 조항 체크** 도메인 특화 휴리스틱으로 예외 케이스 5문항 모두 정답 (Vanilla·Self-RAG는 4문항)
 - 📈 **핵심 인사이트** "법률 AI는 Self-RAG보다 도메인 휴리스틱이 우수"
 - 🔍 **Hybrid Search** Semantic + BM25 + Reranker 3단계 검색
-- ⚡ **실시간 스트리밍** SSE 기반 답변 전송
-- 🚀 **CI/CD** GitHub Actions 자동 테스트 & 배포 파이프라인
 
 ---
 
@@ -47,10 +42,9 @@ pinned: false
 
 ### ✨ 기술 스택
 
-**Backend**: Python 3.12, FastAPI, LangGraph, Gemini 2.5 Flash
-**Frontend**: Next.js 16, React 19, TypeScript
-**Infrastructure**: Supabase (pgvector), HuggingFace Spaces, Vercel
-**Monitoring**: WandB, GitHub Actions
+**AI**: LangGraph, Gemini 2.5 Flash
+**Database**: Supabase (pgvector)
+**Monitoring**: WandB
 
 ---
 
@@ -127,13 +121,13 @@ flowchart LR
 
 ### 핵심 실행 흐름
 
-1. **사용자 질문** → Next.js UI (React 19 + TypeScript)
-2. **API 요청** → FastAPI Backend (Python 3.12)
+1. **사용자 질문** → 웹 화면
+2. **API 요청** → 서버
 3. **Agent 실행** → LangGraph State Machine
 4. **Hybrid Search** → Supabase pgvector + BM25 + Reranker
 5. **Self-RAG 체크** → 예외 조항 적용 여부 판단
 6. **LLM 답변 생성** → Gemini 2.5 Flash
-7. **실시간 스트리밍** → SSE로 사용자에게 전달
+7. **답변 전달** → 생성되는 대로 사용자에게 표시
 
 ---
 
@@ -252,11 +246,10 @@ def check_exceptions_needed(law_content: str, user_question: str) -> str:
 
 ## 🛠️ 기술 스택
 
-### Backend
+### AI · 검색
 | 분류 | 기술 | 버전 |
 |------|------|------|
 | **Language** | Python | 3.12 |
-| **Framework** | FastAPI | 0.104+ |
 | **Agent** | LangGraph | 1.0.4 |
 | **LLM** | Google Gemini API | 2.5 Flash |
 | **Embedding** | multilingual-e5-large-instruct | 1024-dim |
@@ -264,22 +257,11 @@ def check_exceptions_needed(law_content: str, user_question: str) -> str:
 | **BM25** | rank-bm25 + Mecab | - |
 | **Vector DB** | Supabase (pgvector) | PostgreSQL 15 |
 
-### Frontend
-| 분류 | 기술 | 버전 |
-|------|------|------|
-| **Framework** | Next.js | 16.0 |
-| **Language** | TypeScript | 5.x |
-| **UI** | React | 19 |
-| **Styling** | Tailwind CSS | 3.x |
-| **State** | React Query + Context | - |
-
 ### Infrastructure
 | 분류 | 도구 | 용도 |
 |------|------|------|
 | **Database** | Supabase | PostgreSQL + pgvector |
-| **Deployment** | HuggingFace Spaces + Vercel | Backend + Frontend |
 | **Monitoring** | WandB | 실험 추적 & 성능 분석 |
-| **CI/CD** | GitHub Actions | 자동 테스트 & 배포 |
 
 ### External APIs
 - **법령 데이터**: [법제처 Open API](https://www.law.go.kr/)
